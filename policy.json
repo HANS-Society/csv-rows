@@ -1,0 +1,78 @@
+{
+  "format": "hans-factory-policy/1",
+  "competition": "csv-rows",
+  "hosts": [
+    "app.joinhans.io",
+    "github.com",
+    "joinhans.io",
+    "nodejs.org",
+    "registry.npmjs.org",
+    "www.joinhans.io"
+  ],
+  "packages": [],
+  "limits": {
+    "maxFileBytes": 100000,
+    "maxLockfileBytes": 2000000,
+    "maxChangedFiles": 100,
+    "maxCodeLineLength": 500,
+    "maxBlobChars": 200,
+    "testTimeoutMs": 60000,
+    "outputBytes": 1000000,
+    "coverageLines": 80,
+    "minEdgeTests": 3
+  },
+  "style": {
+    "finalNewline": true,
+    "trailingSpace": false,
+    "tabs": false,
+    "maxLineLength": 120
+  },
+  "steps": [],
+  "publicTests": {
+    "tests/public/parse.test.mjs": {
+      "tests": 6,
+      "sha256": "86cf86e9f88e1ef69ff89c2704b526828af5b67f1742f2828ce261e09cee3cf4"
+    },
+    "tests/public/write.test.mjs": {
+      "tests": 6,
+      "sha256": "83b5f83bfe8e9452dc99472ed406821bfe5b8c29910d36c1c8a103495abe8f75"
+    }
+  },
+  "tasks": {
+    "CR-1": {
+      "kind": "build",
+      "paths": [
+        "src/parse.js",
+        "tests/unit/parse.test.mjs"
+      ],
+      "packages": [],
+      "dependsOn": [],
+      "tests": [
+        "tests/public/parse.test.mjs"
+      ]
+    },
+    "CR-2": {
+      "kind": "build",
+      "paths": [
+        "src/write.js",
+        "tests/unit/write.test.mjs"
+      ],
+      "packages": [],
+      "dependsOn": [],
+      "tests": [
+        "tests/public/write.test.mjs"
+      ]
+    },
+    "CR-A1": {
+      "kind": "attack",
+      "target": "CR-1"
+    },
+    "CR-A2": {
+      "kind": "attack",
+      "target": "CR-2"
+    },
+    "CR-V1": {
+      "kind": "verify"
+    }
+  }
+}
