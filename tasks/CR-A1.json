@@ -1,0 +1,8 @@
+{
+  "key": "CR-A1",
+  "kind": "attack",
+  "title": "Attack the reader",
+  "ubai": 7500,
+  "hours": 2,
+  "target": "CR-1"
+}

@@ -1,0 +1,16 @@
+{
+  "key": "CR-2",
+  "kind": "build",
+  "title": "Write CSV text",
+  "ubai": 32500,
+  "hours": 3,
+  "dependsOn": [],
+  "paths": [
+    "src/write.js",
+    "tests/unit/write.test.mjs"
+  ],
+  "packages": [],
+  "tests": [
+    "tests/public/write.test.mjs"
+  ]
+}

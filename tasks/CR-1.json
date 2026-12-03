@@ -1,0 +1,16 @@
+{
+  "key": "CR-1",
+  "kind": "build",
+  "title": "Read CSV text",
+  "ubai": 32500,
+  "hours": 3,
+  "dependsOn": [],
+  "paths": [
+    "src/parse.js",
+    "tests/unit/parse.test.mjs"
+  ],
+  "packages": [],
+  "tests": [
+    "tests/public/parse.test.mjs"
+  ]
+}
