@@ -273,6 +273,28 @@ test('every text of up to 6 characters over a byte order mark, a letter, the com
   assert.equal(count, (5 ** 7 - 1) / 4);
 });
 
+test('30,000 mixed texts of 8 to 60 characters are read as C3 to C7 say, or refused as they say', () => {
+  // Quotes, commas and line ends come up often, so that many texts are well formed and many are not.
+  const parts = ['a', 'b', ' ', ',', ',', '"', '"', '""', '\r\n', '\n', '\r', '"a"', '"x,y"', '"\n"', BOM, '\t'];
+  const picks = run(1200000, 1000003, 77);
+  const seen = { rows: 0, SyntaxError: 0 };
+  let next = 0;
+  for (let round = 0; round < 30000; round += 1) {
+    let text = '';
+    const size = 8 + (picks[next++] % 30);
+    for (let index = 0; index < size && text.length < 60; index += 1) text += parts[picks[next++] % parts.length];
+    const actual = outcome(text);
+    if (!same(actual, read(text))) assert.fail(`${JSON.stringify(text)} gives ${JSON.stringify(actual)}`);
+    seen[typeof actual === 'string' ? actual : 'rows'] += 1;
+    if (typeof actual !== 'string') {
+      assert.equal(actual.every((row) => Array.isArray(row) && row.every((field) => typeof field === 'string')), true);
+    }
+  }
+  assert.equal(seen.rows + seen.SyntaxError, 30000);
+  assert.equal(seen.rows > 300 && seen.SyntaxError > 300, true, JSON.stringify(seen));
+  assert.equal(next < picks.length, true);
+});
+
 test('B3: every character but the comma, the quote, CR and LF is text, kept as it is, plain or quoted', () => {
   let count = 0;
   for (let code = 0; code <= 0xffff; code += 1) {
